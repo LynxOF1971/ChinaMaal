@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin – ChinaMaal</title>
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/logo-icon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin">
+
+  <!-- Login -->
+  <section id="loginView" class="login-wrap" hidden>
+    <form class="login-card" id="loginForm">
+      <div class="logo login-logo" id="loginLogo"></div>
+      <h1>Admin login</h1>
+      <p>Manage your ChinaMaal orders.</p>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+      </div>
+      <div class="login-error" id="loginError" hidden></div>
+      <button class="btn btn-primary btn-block" type="submit" id="loginBtn">Log in</button>
+    </form>
+  </section>
+
+  <!-- Dashboard -->
+  <section id="appView" hidden>
+    <header class="site-header">
+      <div class="container header-row">
+        <a href="/admin" class="logo" id="adminLogo"></a>
+        <span class="admin-tag">Admin</span>
+        <div class="admin-top-actions">
+          <a href="/" class="btn btn-outline btn-sm" target="_blank" rel="noopener">View shop</a>
+          <button class="btn btn-sm btn-ghost" id="logoutBtn">Log out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container admin-main">
+      <div class="stats" id="stats">
+        <button class="stat" data-goto="new"><small>New orders</small><b id="stNew">–</b><span>Need confirming</span></button>
+        <button class="stat stat-warn" data-goto="verify"><small>Payments to check</small><b id="stVerify">–</b><span>bKash / Nagad</span></button>
+        <button class="stat" data-goto="confirmed"><small>Ready to ship</small><b id="stShip">–</b><span>Confirmed orders</span></button>
+        <div class="stat stat-dark"><small>Today</small><b id="stTodaySales">–</b><span id="stToday">–</span></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="tabs" id="tabs" role="tablist"></div>
+        <div class="toolbar-row">
+          <label class="search admin-search">
+            <input id="search" type="search" placeholder="Search order ID, phone, name, TrxID" autocomplete="off">
+          </label>
+          <a class="btn btn-outline btn-sm" id="exportBtn" href="/api/admin/orders.csv">Export CSV</a>
+        </div>
+      </div>
+
+      <div class="orders" id="orders"></div>
+      <div class="list-foot">
+        <button class="btn btn-outline" id="moreBtn" hidden>Load more</button>
+        <small id="listInfo"></small>
+      </div>
+    </main>
+
+    <!-- Order detail panel -->
+    <div class="drawer-bg" id="drawerBg" hidden></div>
+    <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Order details">
+      <div class="drawer-head">
+        <div>
+          <h2 id="dTitle"></h2>
+          <small id="dDate"></small>
+        </div>
+        <button class="icon-btn" id="closeDrawer" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="dBody"></div>
+    </aside>
+  </section>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

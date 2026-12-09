@@ -1,0 +1,13 @@
+{
+  "name": "chinamaal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ChinaMaal online shop with order server and admin panel",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

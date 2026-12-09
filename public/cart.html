@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your cart – ChinaMaal</title>
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/logo-icon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header" id="header"></header>
+
+  <main class="container page">
+    <h1 class="page-title">Your cart</h1>
+    <div id="cartContent"></div>
+  </main>
+
+  <div class="bottom-cta phone-only" id="cta" hidden>
+    <div class="container">
+      <div class="total-mini">
+        <small>Total (incl. delivery)</small>
+        <b id="ctaTotal"></b>
+      </div>
+      <a href="checkout.html" class="btn btn-primary">Checkout</a>
+    </div>
+  </div>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    renderHeader();
+
+    function render() {
+      var lines = cartLines();
+      var host = document.getElementById("cartContent");
+      var cta = document.getElementById("cta");
+
+      if (!lines.length) {
+        cta.hidden = true;
+        host.innerHTML =
+          '<div class="cart-empty"><h2>Your cart is empty</h2>' +
+          '<p>Find something you like. Prices start from ' + money(Math.min.apply(null, PRODUCTS.map(function (p) { return p.price; }))) + '.</p>' +
+          '<a href="index.html" class="btn btn-primary">Start shopping</a></div>';
+        return;
+      }
+
+      var sub = cartSubtotal();
+      var ship = shippingFor(sub);
+      var left = SITE.freeShippingOver - sub;
+
+      host.innerHTML =
+        '<div class="cart-layout">' +
+        '<div class="cart-list">' +
+          lines.map(function (l) {
+            var p = l.product;
+            return '<div class="cart-item">' +
+              '<a class="thumb" href="product.html?id=' + p.id + '">' + productImage(p) + '</a>' +
+              '<div>' +
+                '<div class="name">' + escapeHtml(p.name) + '</div>' +
+                '<div class="price" style="font-size:16px">' + money(l.lineTotal) + '</div>' +
+                '<div class="line-row">' +
+                  '<div class="qty">' +
+                    '<button type="button" data-dec="' + p.id + '" aria-label="Decrease">−</button>' +
+                    '<span>' + l.qty + '</span>' +
+                    '<button type="button" data-inc="' + p.id + '" aria-label="Increase">+</button>' +
+                  '</div>' +
+                  '<button class="remove" data-remove="' + p.id + '">Remove</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+          }).join("") +
+        '</div>' +
+        '<div class="summary">' +
+          '<h3>Order summary</h3>' +
+          '<div class="sum-row"><span>Products</span><span>' + money(sub) + '</span></div>' +
+          '<div class="sum-row"><span>Delivery</span><span>' + (ship ? money(ship) : 'Free') + '</span></div>' +
+          '<div class="sum-row total"><span>Total</span><span>' + money(sub + ship) + '</span></div>' +
+          (left > 0 ? '<div class="sum-note">Add ' + money(left) + ' more for free delivery.</div>' : '<div class="sum-note">You get free delivery.</div>') +
+          '<a href="checkout.html" class="btn btn-primary btn-block pc-only" style="margin-top:16px">Checkout</a>' +
+          '<p style="text-align:center;margin:14px 0 0"><a href="index.html" class="crumb" style="text-decoration:underline">Continue shopping</a></p>' +
+        '</div>' +
+        '</div>';
+
+      cta.hidden = false;
+      document.getElementById("ctaTotal").textContent = money(sub + ship);
+    }
+
+    document.getElementById("cartContent").addEventListener("click", function (e) {
+      var t = e.target.closest("button");
+      if (!t) return;
+      var line;
+      if (t.dataset.inc) {
+        line = getCart().find(function (l) { return l.id === t.dataset.inc; });
+        setQty(t.dataset.inc, line.qty + 1);
+      } else if (t.dataset.dec) {
+        line = getCart().find(function (l) { return l.id === t.dataset.dec; });
+        setQty(t.dataset.dec, line.qty - 1);
+      } else if (t.dataset.remove) {
+        removeFromCart(t.dataset.remove);
+      }
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

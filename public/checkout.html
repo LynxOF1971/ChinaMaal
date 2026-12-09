@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout – ChinaMaal</title>
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/logo-icon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header" id="header"></header>
+
+  <main class="container page">
+    <h1 class="page-title">Checkout</h1>
+    <div id="emptyMsg" hidden>
+      <div class="cart-empty"><h2>Your cart is empty</h2><p>Add a product first, then come back here.</p>
+        <a href="index.html" class="btn btn-primary">Start shopping</a></div>
+    </div>
+
+    <form id="checkoutForm" class="checkout-grid" novalidate>
+      <div>
+        <!-- Step 1: Delivery -->
+        <section class="box">
+          <h2><span class="num">1</span> Delivery details</h2>
+          <div class="two-col">
+            <div class="field" id="f-name">
+              <label for="name">Your name</label>
+              <input id="name" name="name" autocomplete="name" placeholder="e.g. Rahim Uddin">
+              <div class="err-msg">Please enter your name.</div>
+            </div>
+            <div class="field" id="f-phone">
+              <label for="phone">Mobile number</label>
+              <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01XXXXXXXXX" maxlength="14">
+              <div class="err-msg">Enter a valid 11-digit mobile number (01XXXXXXXXX).</div>
+            </div>
+          </div>
+          <div class="field" id="f-address" style="margin-bottom:0">
+            <label for="address">Full address</label>
+            <textarea id="address" name="address" rows="2" autocomplete="street-address" placeholder="House, road, area, thana, district"></textarea>
+            <div class="err-msg">Please enter your delivery address.</div>
+          </div>
+        </section>
+
+        <!-- Step 2: Payment -->
+        <section class="box" style="margin-top:14px">
+          <h2><span class="num">2</span> Payment method</h2>
+          <div class="pay-options" role="radiogroup" aria-label="Payment method">
+            <label class="pay-option">
+              <input type="radio" name="pay" value="cod" checked>
+              <span class="pay-logo pay-cod">COD</span>
+              <span class="pay-text"><b>Cash on delivery</b><small>Pay when you get it</small></span>
+              <span class="radio"></span>
+            </label>
+            <label class="pay-option">
+              <input type="radio" name="pay" value="bkash">
+              <span class="pay-logo pay-bkash">bKash</span>
+              <span class="pay-text"><b>bKash</b><small>Mobile payment</small></span>
+              <span class="radio"></span>
+            </label>
+            <label class="pay-option">
+              <input type="radio" name="pay" value="nagad">
+              <span class="pay-logo pay-nagad">Nagad</span>
+              <span class="pay-text"><b>Nagad</b><small>Mobile payment</small></span>
+              <span class="radio"></span>
+            </label>
+            <label class="pay-option">
+              <input type="radio" name="pay" value="card">
+              <span class="pay-logo pay-card">VISA</span>
+              <span class="pay-text"><b>Debit / Visa card</b><small>Secure card payment</small></span>
+              <span class="radio"></span>
+            </label>
+          </div>
+
+          <!-- Details for each method -->
+          <div class="pay-detail" data-for="cod">
+            Pay <b class="js-total"></b> in cash to the delivery person when your parcel arrives.
+          </div>
+
+          <div class="pay-detail" data-for="bkash" hidden>
+            <div>Send <b class="js-total"></b> to this bKash number:</div>
+            <div class="merchant js-bkash"></div>
+            <ol>
+              <li>Open the bKash app (or dial *247#) and choose <b>Send Money</b>.</li>
+              <li>Send the total amount to the number above.</li>
+              <li>Enter your bKash number and the <b>TrxID</b> from the confirmation SMS below.</li>
+            </ol>
+            <div class="two-col" style="margin-top:12px">
+              <div class="field" id="f-bkashFrom">
+                <label for="bkashFrom">Your bKash number</label>
+                <input id="bkashFrom" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" maxlength="14">
+                <div class="err-msg">Enter the number you paid from.</div>
+              </div>
+              <div class="field" id="f-bkashTrx">
+                <label for="bkashTrx">Transaction ID (TrxID)</label>
+                <input id="bkashTrx" placeholder="e.g. 9BC4D7XK2L" autocapitalize="characters" maxlength="20">
+                <div class="err-msg">Enter the TrxID from the SMS.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pay-detail" data-for="nagad" hidden>
+            <div>Send <b class="js-total"></b> to this Nagad number:</div>
+            <div class="merchant js-nagad"></div>
+            <ol>
+              <li>Open the Nagad app (or dial *167#) and choose <b>Send Money</b>.</li>
+              <li>Send the total amount to the number above.</li>
+              <li>Enter your Nagad number and the <b>Transaction ID</b> from the SMS below.</li>
+            </ol>
+            <div class="two-col" style="margin-top:12px">
+              <div class="field" id="f-nagadFrom">
+                <label for="nagadFrom">Your Nagad number</label>
+                <input id="nagadFrom" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" maxlength="14">
+                <div class="err-msg">Enter the number you paid from.</div>
+              </div>
+              <div class="field" id="f-nagadTrx">
+                <label for="nagadTrx">Transaction ID</label>
+                <input id="nagadTrx" placeholder="e.g. 7HG2K9QD" autocapitalize="characters" maxlength="20">
+                <div class="err-msg">Enter the Transaction ID from the SMS.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pay-detail" data-for="card" hidden>
+            After you tap <b>Place order</b>, you will be taken to a secure payment page to pay
+            <b class="js-total"></b> with your Visa / Mastercard debit or credit card.
+            We never see or store your card number.
+          </div>
+        </section>
+      </div>
+
+      <!-- Order summary -->
+      <aside class="checkout-side">
+        <section class="box">
+          <h2>Your order</h2>
+          <ul class="order-items" id="orderItems"></ul>
+          <div class="sum-row" style="margin-top:8px"><span>Products</span><span id="sumSub"></span></div>
+          <div class="sum-row"><span>Delivery</span><span id="sumShip"></span></div>
+          <div class="sum-row total"><span>Total</span><span id="sumTotal"></span></div>
+          <button type="submit" class="btn btn-primary btn-block pc-only js-place" style="margin-top:16px">Place order</button>
+          <p class="sum-note" style="text-align:center"><a href="cart.html" style="text-decoration:underline">Edit cart</a></p>
+        </section>
+      </aside>
+    </form>
+  </main>
+
+  <div class="bottom-cta phone-only" id="cta">
+    <div class="container">
+      <div class="total-mini">
+        <small>Total to pay</small>
+        <b class="js-total"></b>
+      </div>
+      <button type="submit" form="checkoutForm" class="btn btn-primary" id="placeBtn">Place order</button>
+    </div>
+  </div>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    renderHeader();
+
+    var CUSTOMER_KEY = "chinamaal_customer";
+    var ORDERS_KEY = "chinamaal_orders";
+    var form = document.getElementById("checkoutForm");
+    var lines = cartLines();
+
+    if (!lines.length) {
+      form.hidden = true;
+      document.getElementById("cta").hidden = true;
+      document.getElementById("emptyMsg").hidden = false;
+    }
+
+    var sub = cartSubtotal();
+    var ship = shippingFor(sub);
+    var total = sub + ship;
+
+    // Fill the order summary
+    document.getElementById("orderItems").innerHTML = lines.map(function (l) {
+      return '<li><span>' + escapeHtml(l.product.name) + ' × ' + l.qty + '</span><b>' + money(l.lineTotal) + '</b></li>';
+    }).join("");
+    document.getElementById("sumSub").textContent = money(sub);
+    document.getElementById("sumShip").textContent = ship ? money(ship) : "Free";
+    document.getElementById("sumTotal").textContent = money(total);
+    document.querySelectorAll(".js-total").forEach(function (el) { el.textContent = money(total); });
+    document.querySelector(".js-bkash").textContent = SITE.payment.bkash;
+    document.querySelector(".js-nagad").textContent = SITE.payment.nagad;
+
+    // Prefill details from the last order on this device
+    try {
+      var saved = JSON.parse(localStorage.getItem(CUSTOMER_KEY) || "null");
+      if (saved) {
+        form.name.value = saved.name || "";
+        form.phone.value = saved.phone || "";
+        form.address.value = saved.address || "";
+      }
+    } catch (e) {}
+
+    // Show the instructions for the chosen payment method
+    function selectedPay() {
+      return form.querySelector('input[name="pay"]:checked').value;
+    }
+    function updatePayDetail() {
+      var m = selectedPay();
+      document.querySelectorAll(".pay-detail").forEach(function (d) {
+        d.hidden = d.getAttribute("data-for") !== m;
+      });
+      var label = m === "card" ? "Pay with card" : "Place order";
+      document.getElementById("placeBtn").textContent = label;
+      document.querySelectorAll(".js-place").forEach(function (b) { b.textContent = label; });
+    }
+    form.addEventListener("change", function (e) {
+      if (e.target.name === "pay") updatePayDetail();
+    });
+    updatePayDetail();
+
+    // ---------- Validation ----------
+    function normalizePhone(v) {
+      v = String(v || "").replace(/[\s-]/g, "");
+      if (v.indexOf("+88") === 0) v = v.slice(3);
+      else if (v.indexOf("88") === 0 && v.length === 13) v = v.slice(2);
+      return v;
+    }
+    function validPhone(v) { return /^01[3-9]\d{8}$/.test(normalizePhone(v)); }
+    function validTrx(v) { return /^[A-Za-z0-9]{6,20}$/.test(String(v || "").trim()); }
+
+    function check(fieldId, ok) {
+      document.getElementById(fieldId).classList.toggle("error", !ok);
+      return ok;
+    }
+
+    // Clear an error as soon as the user edits the field
+    form.addEventListener("input", function (e) {
+      var f = e.target.closest(".field");
+      if (f) f.classList.remove("error");
+    });
+
+    // ---------- Submit ----------
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var pay = selectedPay();
+      var ok = true;
+      ok = check("f-name", form.name.value.trim().length >= 2) && ok;
+      ok = check("f-phone", validPhone(form.phone.value)) && ok;
+      ok = check("f-address", form.address.value.trim().length >= 8) && ok;
+
+      var payment = { method: pay };
+      if (pay === "bkash" || pay === "nagad") {
+        var from = document.getElementById(pay + "From").value;
+        var trx = document.getElementById(pay + "Trx").value;
+        ok = check("f-" + pay + "From", validPhone(from)) && ok;
+        ok = check("f-" + pay + "Trx", validTrx(trx)) && ok;
+        payment.from = normalizePhone(from);
+        payment.trxId = trx.trim().toUpperCase();
+      }
+
+      if (!ok) {
+        var firstErr = document.querySelector(".field.error input, .field.error textarea");
+        if (firstErr) firstErr.focus();
+        showToast("Please check the highlighted fields");
+        return;
+      }
+
+      var customer = {
+        name: form.name.value.trim(),
+        phone: normalizePhone(form.phone.value),
+        address: form.address.value.trim()
+      };
+      localStorage.setItem(CUSTOMER_KEY, JSON.stringify(customer));
+
+      // Only IDs and quantities are sent: the server sets the prices.
+      submitOrder({
+        customer: customer,
+        items: lines.map(function (l) { return { id: l.product.id, qty: l.qty }; }),
+        payment: payment
+      });
+    });
+
+    var submitting = false;
+    function setBusy(busy) {
+      submitting = busy;
+      var buttons = [document.getElementById("placeBtn")].concat(Array.prototype.slice.call(document.querySelectorAll(".js-place")));
+      buttons.forEach(function (b) {
+        b.disabled = busy;
+        if (busy) b.textContent = "Placing order…";
+      });
+      if (!busy) updatePayDetail();
+    }
+
+    function submitOrder(payload) {
+      if (submitting) return;
+      setBusy(true);
+      fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      })
+        .then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (data) { return { ok: res.ok, data: data }; });
+        })
+        .then(function (r) {
+          if (!r.ok) {
+            setBusy(false);
+            // Show the server's message next to the right field when it names one
+            var fields = r.data.fields || {};
+            Object.keys(fields).forEach(function (k) {
+              var box = document.getElementById("f-" + k);
+              if (box) {
+                box.classList.add("error");
+                var msg = box.querySelector(".err-msg");
+                if (msg) msg.textContent = fields[k];
+              }
+            });
+            var firstErr = document.querySelector(".field.error input, .field.error textarea");
+            if (firstErr) firstErr.focus();
+            showToast(r.data.error || "Could not place the order. Please try again.");
+            return;
+          }
+
+          // Remember this order on the device so the customer can track it later
+          var mine = [];
+          try { mine = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]"); } catch (e) {}
+          mine = mine.filter(function (o) { return o && o.token; });
+          mine.unshift({ id: r.data.id, token: r.data.token, phone: payload.customer.phone });
+          localStorage.setItem(ORDERS_KEY, JSON.stringify(mine.slice(0, 20)));
+          clearCart();
+
+          if (payload.payment.method === "card") {
+            // TODO (payment gateway): ask the server to create a payment session with your gateway
+            // (SSLCommerz, aamarPay, shurjoPay…) and redirect to its page here.
+            // The gateway then sends the customer back to the order-success page.
+          }
+          location.href = "order-success.html?id=" + encodeURIComponent(r.data.id) + "&t=" + encodeURIComponent(r.data.token);
+        })
+        .catch(function () {
+          setBusy(false);
+          showToast("No connection. Check your internet and try again.");
+        });
+    }
+  </script>
+</body>
+</html>

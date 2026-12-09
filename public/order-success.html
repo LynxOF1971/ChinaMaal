@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order placed – ChinaMaal</title>
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/logo-icon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header" id="header"></header>
+
+  <main class="container">
+    <div class="success" id="box"></div>
+  </main>
+
+  <footer class="site-footer" id="footer" style="padding-bottom:22px"></footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    renderHeader();
+
+    var params = new URLSearchParams(location.search);
+    var id = params.get("id") || "";
+    var token = params.get("t");
+    if (!token) {
+      // Fall back to the order saved on this device at checkout
+      try {
+        var mine = JSON.parse(localStorage.getItem("chinamaal_orders") || "[]");
+        var saved = mine.find(function (o) { return o && o.id === id; });
+        if (saved) token = saved.token;
+      } catch (e) {}
+    }
+    var box = document.getElementById("box");
+    box.innerHTML = '<p>Loading your order…</p>';
+
+    var methodName = { cod: "Cash on delivery", bkash: "bKash", nagad: "Nagad", card: "Debit / Visa card" };
+
+    function notFoundBox() {
+      box.innerHTML =
+        '<h1>Order not found</h1><p>Use your order ID and mobile number to track it.</p>' +
+        '<div class="actions"><a class="btn btn-primary btn-block" href="track.html">Track an order</a>' +
+        '<a class="btn btn-outline btn-block" href="index.html">Back to shop</a></div>';
+    }
+
+    if (!id || !token) {
+      notFoundBox();
+    } else {
+      fetch("/api/orders/" + encodeURIComponent(id) + "?token=" + encodeURIComponent(token))
+        .then(function (res) { if (!res.ok) throw new Error("not found"); return res.json(); })
+        .then(render)
+        .catch(notFoundBox);
+    }
+
+    function render(order) {
+      var m = order.payMethod;
+      var payLine = m === "cod"
+        ? "Please keep " + money(order.total) + " ready in cash."
+        : (m === "card"
+            ? "Your card payment of " + money(order.total) + " is pending."
+            : (order.payStatus === "paid"
+                ? "Your " + methodName[m] + " payment is confirmed."
+                : "We are checking your " + methodName[m] + " payment (TrxID " + escapeHtml(order.payTrx) + ")."));
+
+      box.innerHTML =
+        '<div class="tick" aria-hidden="true">✓</div>' +
+        '<h1>Thank you, ' + escapeHtml(order.customer.name.split(" ")[0]) + '!</h1>' +
+        '<p>Your order has been placed. We will call you at <b>' + escapeHtml(order.customer.phone) + '</b> to confirm.</p>' +
+        '<div class="order-id">Order ' + escapeHtml(order.id) + '</div>' +
+        '<div style="text-align:left">' +
+          '<ul class="order-items">' +
+            order.items.map(function (i) {
+              return '<li><span>' + escapeHtml(i.name) + ' × ' + i.qty + '</span><b>' + money(i.price * i.qty) + '</b></li>';
+            }).join("") +
+          '</ul>' +
+          '<div class="sum-row"><span>Delivery</span><span>' + (order.shipping ? money(order.shipping) : "Free") + '</span></div>' +
+          '<div class="sum-row total"><span>Total</span><span>' + money(order.total) + '</span></div>' +
+          '<div class="sum-row"><span>Payment</span><span>' + methodName[m] + '</span></div>' +
+          '<div class="sum-row"><span>Deliver to</span><span style="text-align:right;max-width:65%">' + escapeHtml(order.customer.address) + '</span></div>' +
+          '<div class="notice">' + payLine + '</div>' +
+        '</div>' +
+        '<p class="sum-note" style="text-align:center;margin-top:14px">Save your order ID. You can check its status any time.</p>' +
+        '<div class="actions">' +
+          '<a class="btn btn-outline btn-block" href="track.html?id=' + encodeURIComponent(order.id) + '&phone=' + encodeURIComponent(order.customer.phone) + '">Track this order</a>' +
+          '<a class="btn btn-primary btn-block" href="index.html">Continue shopping</a>' +
+        '</div>';
+    }
+  </script>
+</body>
+</html>
