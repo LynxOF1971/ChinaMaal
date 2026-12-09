@@ -26,6 +26,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      # Stamp this version on every CSS/JS link so phones download fresh files after each update
+      - name: Stamp version
+        run: |
+          V="${GITHUB_SHA::8}"
+          sed -i "s/?v=dev/?v=$V/g" public/*.html
+          sed -i "s/window.BUILD = \"dev\"/window.BUILD = \"$V\"/" public/js/app.js
+          echo "$V" > public/version.txt
+          grep -c "?v=$V" public/index.html
+          grep -c "window.BUILD = \"$V\"" public/js/app.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public

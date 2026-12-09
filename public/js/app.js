@@ -2,6 +2,23 @@
 (function () {
   var CART_KEY = "chinamaal_cart";
 
+  // ---------- Always show the newest version ----------
+  // When published to GitHub Pages, "dev" is replaced with the version id. If the phone still has an
+  // older page saved, reload once so the customer sees the latest products and prices.
+  window.BUILD = "dev";
+  if (window.BUILD !== "dev" && window.fetch) {
+    fetch("version.txt?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.text() : ""; })
+      .then(function (v) {
+        v = (v || "").trim();
+        if (v && v !== window.BUILD && sessionStorage.getItem("cm_reloaded_for") !== v) {
+          sessionStorage.setItem("cm_reloaded_for", v);
+          location.reload();
+        }
+      })
+      .catch(function () {});
+  }
+
   // ---------- Test mode ----------
   // On GitHub Pages there is no order server, so orders are kept on the device only.
   window.DEMO_MODE = /\.github\.io$/i.test(location.hostname) ||
