@@ -42,7 +42,13 @@ fs.mkdirSync(DATA_DIR, { recursive: true });
 // Admin password
 // ---------------------------------------------------------------------------
 function loadAdminPassword() {
-  if (process.env.ADMIN_PASSWORD) return { value: process.env.ADMIN_PASSWORD, note: "from ADMIN_PASSWORD" };
+  if (process.env.ADMIN_PASSWORD) {
+    if (PRODUCTION && process.env.ADMIN_PASSWORD.length < 10) {
+      console.error("ADMIN_PASSWORD is too short. Use at least 10 characters.");
+      process.exit(1);
+    }
+    return { value: process.env.ADMIN_PASSWORD, note: "from ADMIN_PASSWORD" };
+  }
   if (PRODUCTION) {
     console.error("ADMIN_PASSWORD must be set when NODE_ENV=production.");
     process.exit(1);
@@ -178,6 +184,18 @@ function rateLimiter(max, windowMs) {
 const orderLimit = rateLimiter(10, 10 * 60 * 1000);    // 10 orders / 10 min / IP
 const loginLimit = rateLimiter(8, 15 * 60 * 1000);     // 8 login tries / 15 min / IP
 const trackLimit = rateLimiter(30, 10 * 60 * 1000);    // 30 tracking lookups / 10 min / IP
+
+// Site-wide cap on wrong admin passwords (IP addresses can be faked behind proxies)
+const failedLogins = (function () {
+  const MAX = 30;
+  const WINDOW = 10 * 60 * 1000;
+  let times = [];
+  function prune() { const cut = Date.now() - WINDOW; times = times.filter(function (t) { return t > cut; }); }
+  return {
+    add: function () { times.push(Date.now()); prune(); },
+    blocked: function () { prune(); return times.length >= MAX; }
+  };
+})();
 
 function newOrderId() {
   // CM + YYMMDD (shop time) + 4 digits, e.g. CM261209-4821
@@ -429,9 +447,13 @@ function trackOrder(req, res, url) {
 async function adminLogin(req, res) {
   checkSameOrigin(req);
   if (!loginLimit(clientIp(req))) throw new HttpError(429, "Too many login attempts. Try again in 15 minutes.");
+  if (failedLogins.blocked()) throw new HttpError(429, "Too many wrong passwords. Login is paused for a few minutes.");
   const body = await readJson(req, 2000);
   const ok = crypto.timingSafeEqual(sha256(body.password || ""), ADMIN_PW_HASH);
-  if (!ok) throw new HttpError(401, "Wrong password");
+  if (!ok) {
+    failedLogins.add();
+    throw new HttpError(401, "Wrong password");
+  }
   q.purgeSessions.run(Date.now());
   const token = crypto.randomBytes(32).toString("hex");
   q.insertSession.run(sha256(token).toString("hex"), Date.now() + SESSION_DAYS * 86400000);

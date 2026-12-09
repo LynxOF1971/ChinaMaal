@@ -1,0 +1,30 @@
+# Render setup for ChinaMaal (https://render.com/docs/blueprint-spec)
+# Free plan: good for testing. It sleeps after 15 minutes without visitors,
+# and the orders database is wiped whenever the service restarts or redeploys.
+# For real orders, switch to a paid plan and add a disk (see the commented lines below).
+services:
+  - type: web
+    name: chinamaal
+    runtime: node
+    plan: free
+    region: singapore          # closest Render region to Bangladesh
+    branch: main
+    autoDeploy: true           # every git push to main updates the site
+    buildCommand: "echo no build needed"
+    startCommand: node server.js
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: NODE_VERSION
+        value: "24"
+      - key: ADMIN_PASSWORD
+        sync: false            # Render asks you to type this when you create the service
+    # For real use (paid plan), keep orders on a disk:
+    # disk:
+    #   name: chinamaal-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
+    # and add the env var  DATA_DIR = /var/data

@@ -48,7 +48,21 @@ The price the customer pays is always worked out on the server, not in the brows
 
 The same TrxID cannot be used for two orders.
 
-## Putting it online
+## Putting it online with Render (set up in `render.yaml`)
+
+1. Sign up at https://render.com with your GitHub account.
+2. Open https://dashboard.render.com/blueprint/new and pick the **ChinaMaal** repository
+   (if it is not listed, click "Configure account" and give Render access to it).
+3. Render reads `render.yaml`. Type an **ADMIN_PASSWORD** (at least 10 characters) and click **Deploy Blueprint**.
+4. After a few minutes your site is live at `https://chinamaal-xxxx.onrender.com` (shown at the top of the service page).
+
+Every `git push` to `main` updates the live site automatically.
+
+**Free plan limits:** the site sleeps after 15 minutes without visitors (first visit then takes about a minute),
+and the orders database is wiped whenever the service restarts or redeploys. Fine for testing.
+For real orders: upgrade the service to a paid plan, add a disk, and set `DATA_DIR` (see the comments in `render.yaml`).
+
+## Putting it online elsewhere
 
 You need a host that runs Node.js and keeps files on disk (for the database), for example a small VPS
 (DigitalOcean, Vultr, a local BD VPS) or Railway / Render with a persistent disk.
