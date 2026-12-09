@@ -199,6 +199,10 @@
     "Accessories": {
       bg: "#e9f5d8", fg: "#4f8a14",
       svg: icon('<circle cx="12" cy="12" r="5"/><path d="M9.2 7.8 10 3h4l.8 4.8M9.2 16.2 10 21h4l.8-4.8"/><path d="M12 10v2l1.3 1.3"/>')
+    },
+    "Toys": {
+      bg: "#e3f6f4", fg: "#1f8f86",
+      svg: icon('<path d="M3 12c2.5-4 6-5.5 9.5-5.5S18 9 21 12c-3 3-5.5 5.5-8.5 5.5S5.5 16 3 12z"/><path d="M21 12l-2.5-3M21 12l-2.5 3"/><circle cx="8" cy="11" r=".9" fill="currentColor"/>')
     }
   };
   var DEFAULT_ART = { bg: "#eef7e0", fg: "#03302a", svg: icon('<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>') };
@@ -209,7 +213,8 @@
     "Electronics": ["#eef4ff", "#d9e6fb"],
     "Fashion": ["#fff0f2", "#fbd9df"],
     "Home & Kitchen": ["#fff7e8", "#fde6bf"],
-    "Accessories": ["#f3faea", "#dff0c8"]
+    "Accessories": ["#f3faea", "#dff0c8"],
+    "Toys": ["#eefaf8", "#cfeee9"]
   };
   function tint(cat) {
     var t = CATEGORY_TINT[cat] || ["#f3faea", "#dff0c8"];

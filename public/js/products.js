@@ -22,9 +22,43 @@ window.SITE = {
   supportHours: "Every day, 10am – 9pm"
 };
 
-window.CATEGORIES = ["All", "Electronics", "Fashion", "Home & Kitchen", "Accessories"];
+window.CATEGORIES = ["All", "Electronics", "Fashion", "Home & Kitchen", "Accessories", "Toys"];
 
 window.PRODUCTS = [
+  // ---- Real products ----
+  // PRICES BELOW ARE PLACEHOLDERS: set your real selling price (price) and the "before" price (oldPrice).
+  {
+    id: "p13",
+    name: "Blue Mechanical Keyboard Switches (100 pcs)",
+    category: "Electronics",
+    price: 950,
+    oldPrice: 1500,
+    image: "assets/products/blue-switches-100.jpg",
+    desc: "A pack of 100 clicky blue switches for mechanical keyboards. Clear plastic top with a cross (+) stem that fits most keycaps.",
+    badges: ["100 pieces", "Clicky blue", "Cross (+) stem"]
+  },
+  {
+    id: "p14",
+    name: "Ronaldo 7 Keycap Keychain",
+    category: "Accessories",
+    price: 350,
+    oldPrice: 600,
+    image: "assets/products/ronaldo-keycap-keychain.jpg",
+    desc: "A clicky keyboard-key keychain in red and green with Ronaldo 7. Press it for a satisfying click. Comes on a metal key ring.",
+    badges: ["Clicky key", "Green glow", "Metal key ring"]
+  },
+  {
+    id: "p15",
+    name: "Catch the Longest Fish – Fishing Game for Kids",
+    category: "Toys",
+    price: 750,
+    oldPrice: 1200,
+    image: "assets/products/fishing-game.jpg",
+    desc: "Catch the fish with the rod and stack them into the longest fish. A fun game for ages 3+ that builds hand-eye coordination, focus and patience. Great for playing together.",
+    badges: ["Ages 3+", "Rod included", "Group play"]
+  },
+
+  // ---- Sample products (replace or delete) ----
   {
     id: "p1",
     name: "Wireless Earbuds with Charging Case",

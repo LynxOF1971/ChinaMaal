@@ -1520,3 +1520,14 @@ body { background: var(--bg); }
   .hero-panel .arrow-prev { left: -38px; }
   .hero-panel .arrow-next { right: -38px; }
 }
+
+/* Real product photos: square frame so nothing is cropped */
+.card-img { aspect-ratio: 1 / 1; }
+.detail-img { aspect-ratio: 1 / 1; }
+.ph img { transition: transform .5s var(--ease-out); }
+@media (hover: hover) {
+  .card:hover .ph img { transform: scale(1.04); }
+}
+@media (min-width: 900px) {
+  .detail-img { max-height: 560px; }
+}
