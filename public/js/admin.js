@@ -413,5 +413,18 @@
   // ---------- Start ----------
   $("loginLogo").innerHTML = LOGO;
   $("adminLogo").innerHTML = LOGO;
+
+  // GitHub Pages test version has no server, so there are no orders to manage
+  if (/\.github\.io$/i.test(location.hostname) || localStorage.getItem("chinamaal_force_demo") === "1") {
+    $("loginView").hidden = false;
+    $("loginForm").innerHTML =
+      '<div class="logo login-logo">' + LOGO + '</div>' +
+      '<h1>Admin not available here</h1>' +
+      '<p>This is the test version of the shop on GitHub. Orders are not saved on a server, ' +
+      'so there is nothing to manage. The admin panel works when the shop runs on its server.</p>' +
+      '<a class="btn btn-primary btn-block" href="index.html">Back to the shop</a>';
+    return;
+  }
+
   api("/api/admin/me").then(showApp).catch(function () { /* 401 shows the login */ });
 })();

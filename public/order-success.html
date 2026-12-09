@@ -48,7 +48,10 @@
         '<a class="btn btn-outline btn-block" href="index.html">Back to shop</a></div>';
     }
 
-    if (!id || !token) {
+    if (DEMO_MODE) {
+      var demoOrder = demoFindOrder(id);
+      if (demoOrder) render(demoOrder); else notFoundBox();
+    } else if (!id || !token) {
       notFoundBox();
     } else {
       fetch("/api/orders/" + encodeURIComponent(id) + "?token=" + encodeURIComponent(token))

@@ -108,6 +108,20 @@
     });
 
     function lookup(id, phone) {
+      if (DEMO_MODE) {
+        var o = demoFindOrder(id);
+        var digits = function (s) { return String(s || "").replace(/\D/g, "").slice(-11); };
+        if (!o || digits(o.customer.phone) !== digits(phone)) {
+          result.innerHTML = '<div class="cart-empty"><h2>Order not found</h2><p>In the test version, only orders placed on this device can be tracked.</p></div>';
+        } else {
+          render({
+            id: o.id, createdAt: o.createdAt, status: o.status, payStatus: o.payStatus, payMethod: o.payMethod,
+            items: o.items, total: o.total, firstName: o.customer.name.split(" ")[0],
+            history: [{ at: o.createdAt, detail: "Order placed" }]
+          });
+        }
+        return;
+      }
       var btn = document.getElementById("trackBtn");
       btn.disabled = true;
       btn.textContent = "Checking…";

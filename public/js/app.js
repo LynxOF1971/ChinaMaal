@@ -2,6 +2,61 @@
 (function () {
   var CART_KEY = "chinamaal_cart";
 
+  // ---------- Test mode ----------
+  // On GitHub Pages there is no order server, so orders are kept on the device only.
+  window.DEMO_MODE = /\.github\.io$/i.test(location.hostname) ||
+    localStorage.getItem("chinamaal_force_demo") === "1"; // switch for testing test mode locally
+  var DEMO_ORDERS_KEY = "chinamaal_demo_orders";
+
+  function readDemoOrders() {
+    try { return JSON.parse(localStorage.getItem(DEMO_ORDERS_KEY) || "[]"); } catch (e) { return []; }
+  }
+
+  // Same shape as the server's order, worked out in the browser
+  window.demoCreateOrder = function (payload) {
+    var items = payload.items.map(function (it) {
+      var p = findProduct(it.id);
+      return { id: p.id, name: p.name, price: p.price, qty: it.qty };
+    });
+    var subtotal = items.reduce(function (s, i) { return s + i.price * i.qty; }, 0);
+    var shipping = shippingFor(subtotal);
+    var now = new Date();
+    var method = payload.payment.method;
+    var order = {
+      id: "CM" + String(now.getFullYear()).slice(2) + String(now.getMonth() + 1).padStart(2, "0") +
+          String(now.getDate()).padStart(2, "0") + "-" + Math.floor(1000 + Math.random() * 9000),
+      token: "demo",
+      createdAt: now.toISOString(),
+      status: "new",
+      payStatus: method === "bkash" || method === "nagad" ? "verifying" : "unpaid",
+      payMethod: method,
+      payTrx: payload.payment.trxId || null,
+      items: items,
+      subtotal: subtotal,
+      shipping: shipping,
+      total: subtotal + shipping,
+      customer: payload.customer,
+      demo: true
+    };
+    var all = readDemoOrders();
+    all.unshift(order);
+    localStorage.setItem(DEMO_ORDERS_KEY, JSON.stringify(all.slice(0, 20)));
+    return order;
+  };
+
+  window.demoFindOrder = function (id) {
+    return readDemoOrders().find(function (o) { return o.id === id; }) || null;
+  };
+
+  function showDemoBanner() {
+    if (!DEMO_MODE || document.getElementById("demoBanner")) return;
+    var b = document.createElement("div");
+    b.id = "demoBanner";
+    b.className = "demo-banner";
+    b.textContent = "Test version: orders placed here are not sent to the shop.";
+    document.body.insertBefore(b, document.body.firstChild);
+  }
+
   // ---------- Helpers ----------
   window.money = function (n) {
     return SITE.currency + Math.round(n).toLocaleString("en-US");
@@ -284,6 +339,7 @@
   });
 
   document.addEventListener("DOMContentLoaded", function () {
+    showDemoBanner();
     renderFooter();
     updateCartBadge();
   });

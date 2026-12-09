@@ -1050,6 +1050,16 @@ h1, h2, h3 { letter-spacing: -0.02em; }
 
 #shop { scroll-margin-top: 84px; }
 
+/* Test-mode notice (GitHub Pages, no order server) */
+.demo-banner {
+  background: #fff0d6;
+  color: #7a4d00;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 12px;
+}
+
 /* ======================================================
    Responsive: phone first, PC from 900px
    ====================================================== */

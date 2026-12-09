@@ -292,6 +292,18 @@
     function submitOrder(payload) {
       if (submitting) return;
       setBusy(true);
+
+      // Test version on GitHub Pages: no server, keep the order on this device
+      if (DEMO_MODE) {
+        var demo = demoCreateOrder(payload);
+        var saved = [];
+        try { saved = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]"); } catch (e) {}
+        saved.unshift({ id: demo.id, token: "demo", phone: payload.customer.phone });
+        localStorage.setItem(ORDERS_KEY, JSON.stringify(saved.slice(0, 20)));
+        clearCart();
+        location.href = "order-success.html?id=" + encodeURIComponent(demo.id) + "&t=demo";
+        return;
+      }
       fetch("/api/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
