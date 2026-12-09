@@ -204,9 +204,26 @@
   var DEFAULT_ART = { bg: "#eef7e0", fg: "#03302a", svg: icon('<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>') };
   window.categoryArt = function (cat) { return CATEGORY_ART[cat] || DEFAULT_ART; };
 
+  // Soft two-tone background per category, behind photos and illustrations
+  var CATEGORY_TINT = {
+    "Electronics": ["#eef4ff", "#d9e6fb"],
+    "Fashion": ["#fff0f2", "#fbd9df"],
+    "Home & Kitchen": ["#fff7e8", "#fde6bf"],
+    "Accessories": ["#f3faea", "#dff0c8"]
+  };
+  function tint(cat) {
+    var t = CATEGORY_TINT[cat] || ["#f3faea", "#dff0c8"];
+    return "background:radial-gradient(circle at 50% 38%, #ffffff 0%, " + t[0] + " 38%, " + t[1] + " 100%)";
+  }
+
+  var artId = 0;
   window.productImage = function (p) {
     if (p.image) {
-      return '<img src="' + escapeHtml(p.image) + '" alt="' + escapeHtml(p.name) + '" loading="lazy">';
+      return '<div class="ph" style="' + tint(p.category) + '"><img src="' + escapeHtml(p.image) + '" alt="' + escapeHtml(p.name) + '" loading="lazy"></div>';
+    }
+    var draw = window.PRODUCT_ART && p.art && PRODUCT_ART[p.art];
+    if (draw) {
+      return '<div class="ph" style="' + tint(p.category) + '">' + draw("a" + (artId++)) + '</div>';
     }
     var art = categoryArt(p.category);
     return '<div class="ph" style="background:' + art.bg + ';color:' + art.fg + '">' + art.svg + '</div>';
@@ -215,11 +232,12 @@
   var PLUS_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
   var CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
-  window.productCard = function (p) {
+  window.productCard = function (p, i) {
     var off = discountPercent(p);
     var sub = (p.badges && p.badges[0]) ? p.badges[0] : p.category;
+    var delay = typeof i === "number" ? (i % 4) * 70 : 0;
     return (
-      '<div class="card">' +
+      '<div class="card reveal" style="--d:' + delay + 'ms">' +
         '<a class="card-img" href="product.html?id=' + p.id + '">' +
           productImage(p) +
           (off ? '<span class="off-badge">' + off + '% off</span>' : '') +
@@ -264,15 +282,17 @@
     var host = document.getElementById("header");
     if (!host) return;
     host.innerHTML =
-      '<div class="container header-row">' +
+      '<div class="container header-row' + (opts.search ? ' has-search' : '') + '">' +
+        '<button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">' + MENU_SVG + '</button>' +
         '<a href="index.html" class="logo" aria-label="ChinaMaal home">' + LOGO_SVG +
           '<span>ChinaMaal</span></a>' +
         (opts.search
           ? '<label class="search">' +
-              '<input id="searchInput" type="search" placeholder="' + (window.innerWidth >= 900 ? 'Search earbuds, watches, bags, kitchen…' : 'Search') + '" autocomplete="off" aria-label="Search products">' +
-              '<span class="search-ic">' + SEARCH_SVG + '</span></label>'
+              '<span class="search-ic">' + SEARCH_SVG + '</span>' +
+              '<input id="searchInput" type="search" placeholder="Search earbuds, watches, bags, kitchen…" autocomplete="off" aria-label="Search products">' +
+            '</label>'
           : '') +
-        '<a href="cart.html" class="cart-link" aria-label="Cart">' + CART_SVG +
+        '<a href="cart.html" class="cart-link" id="cartLink" aria-label="Cart">' + CART_SVG +
           '<span class="cart-label">Cart</span>' +
           '<span class="cart-count" data-cart-count hidden>0</span></a>' +
       '</div>';
@@ -282,8 +302,115 @@
         opts.search(e.target.value);
       });
     }
+    buildMenu();
+    document.getElementById("menuBtn").addEventListener("click", openMenu);
     updateCartBadge();
   };
+
+  // ---------- Slide-out menu ----------
+  var MENU_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h16"/></svg>';
+  var CLOSE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+  function buildMenu() {
+    if (document.getElementById("sideMenu")) return;
+    var cats = CATEGORIES.filter(function (c) { return c !== "All"; });
+    var wrap = document.createElement("div");
+    wrap.innerHTML =
+      '<div class="menu-bg" id="menuBg" hidden></div>' +
+      '<nav class="side-menu" id="sideMenu" aria-label="Menu" aria-hidden="true">' +
+        '<div class="side-head">' +
+          '<a href="index.html" class="logo">' + LOGO_SVG + '<span>ChinaMaal</span></a>' +
+          '<button class="icon-close" id="menuClose" aria-label="Close menu">' + CLOSE_SVG + '</button>' +
+        '</div>' +
+        '<p class="side-label">Shop by category</p>' +
+        '<ul class="side-cats">' + cats.map(function (c) {
+          var art = categoryArt(c);
+          return '<li><a href="index.html?cat=' + encodeURIComponent(c) + '#shop">' +
+            '<span class="side-ic" style="background:' + art.bg + ';color:' + art.fg + '">' + art.svg + '</span>' +
+            escapeHtml(c) + '</a></li>';
+        }).join("") + '</ul>' +
+        '<p class="side-label">Help</p>' +
+        '<ul class="side-links">' +
+          '<li><a href="track.html">Track your order</a></li>' +
+          '<li><a href="cart.html">Your cart</a></li>' +
+        '</ul>' +
+        '<a class="btn btn-primary btn-block side-call" href="tel:' + SITE.phone.replace(/[^0-9+]/g, "") + '">Call ' + escapeHtml(SITE.phone) + '</a>' +
+        '<p class="side-note">' + escapeHtml(SITE.supportHours) + '</p>' +
+      '</nav>';
+    while (wrap.firstChild) document.body.appendChild(wrap.firstChild);
+    document.getElementById("menuBg").addEventListener("click", closeMenu);
+    document.getElementById("menuClose").addEventListener("click", closeMenu);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
+  }
+  function openMenu() {
+    document.getElementById("menuBg").hidden = false;
+    var m = document.getElementById("sideMenu");
+    m.classList.add("open");
+    m.setAttribute("aria-hidden", "false");
+    document.getElementById("menuBtn").setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+  }
+  function closeMenu() {
+    var m = document.getElementById("sideMenu");
+    if (!m || !m.classList.contains("open")) return;
+    m.classList.remove("open");
+    m.setAttribute("aria-hidden", "true");
+    document.getElementById("menuBg").hidden = true;
+    document.getElementById("menuBtn").setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+  }
+
+  // ---------- Animations ----------
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Fade elements with class "reveal" in as they scroll into view
+  var revealObserver = ("IntersectionObserver" in window) && !reduceMotion
+    ? new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add("in"); revealObserver.unobserve(en.target); }
+        });
+      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 })
+    : null;
+  if (revealObserver) document.documentElement.classList.add("ready");
+  function watchReveals(root) {
+    (root.querySelectorAll ? root.querySelectorAll(".reveal:not(.in)") : []).forEach(function (el) {
+      if (revealObserver) revealObserver.observe(el); else el.classList.add("in");
+    });
+  }
+  new MutationObserver(function (muts) {
+    muts.forEach(function (m) {
+      m.addedNodes.forEach(function (n) {
+        if (n.nodeType !== 1) return;
+        if (n.classList.contains("reveal")) watchReveals(n.parentNode); else watchReveals(n);
+      });
+    });
+  }).observe(document.documentElement, { childList: true, subtree: true });
+
+  // A small dot flies from the button to the cart, then the cart bumps
+  function flyToCart(fromEl) {
+    var cart = document.getElementById("cartLink");
+    if (!cart) return;
+    var bump = function () {
+      cart.classList.remove("bump");
+      void cart.offsetWidth;
+      cart.classList.add("bump");
+    };
+    if (reduceMotion || !fromEl) return bump();
+    var a = fromEl.getBoundingClientRect();
+    var b = cart.getBoundingClientRect();
+    var dot = document.createElement("div");
+    dot.className = "fly-dot";
+    dot.style.left = (a.left + a.width / 2 - 9) + "px";
+    dot.style.top = (a.top + a.height / 2 - 9) + "px";
+    document.body.appendChild(dot);
+    requestAnimationFrame(function () {
+      dot.style.transform = "translate(" + (b.left + b.width / 2 - a.left - a.width / 2) + "px," +
+        (b.top + b.height / 2 - a.top - a.height / 2) + "px) scale(.4)";
+      dot.style.opacity = ".6";
+    });
+    setTimeout(function () { dot.remove(); bump(); }, 650);
+  }
+  window.flyToCart = flyToCart;
 
   window.renderFooter = function () {
     var host = document.getElementById("footer");
@@ -328,6 +455,7 @@
     addToCart(btn.getAttribute("data-add"), 1);
     var p = findProduct(btn.getAttribute("data-add"));
     showToast("Added to cart: " + p.name);
+    flyToCart(btn);
     if (btn.classList.contains("add-btn")) {
       btn.classList.add("added");
       btn.innerHTML = CHECK_SVG;
@@ -342,5 +470,6 @@
     showDemoBanner();
     renderFooter();
     updateCartBadge();
+    watchReveals(document);
   });
 })();

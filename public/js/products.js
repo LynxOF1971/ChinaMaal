@@ -2,7 +2,7 @@
   ChinaMaal – store settings + product list.
   Edit this file to change prices, products, payment numbers and delivery rules.
   Put real photos in /assets/products/ and set `image` (e.g. "assets/products/earbuds.jpg").
-  Products with no image show a neutral placeholder until you add one.
+  Products with no image show their illustration (`art`, from js/art.js) until you add a photo.
 */
 
 window.SITE = {
@@ -32,6 +32,7 @@ window.PRODUCTS = [
     price: 650,
     oldPrice: 1200,
     image: "",
+    art: "earbuds",
     desc: "Bluetooth 5.3 earbuds with a pocket charging case. Clear sound and a comfortable fit.",
     badges: ["Bluetooth 5.3", "Charging case", "7-day replacement"]
   },
@@ -42,6 +43,7 @@ window.PRODUCTS = [
     price: 980,
     oldPrice: 2200,
     image: "",
+    art: "watch",
     desc: "Track steps, heart rate and sleep. Works with most Android and iPhone models.",
     badges: ["Heart rate", "Step counter", "Waterproof"]
   },
@@ -52,6 +54,7 @@ window.PRODUCTS = [
     price: 3500,
     oldPrice: 5200,
     image: "",
+    art: "projector",
     desc: "Compact home projector for movies and presentations. Connects by HDMI and USB.",
     badges: ["HDMI", "USB", "Home use"]
   },
@@ -62,6 +65,7 @@ window.PRODUCTS = [
     price: 420,
     oldPrice: 750,
     image: "",
+    art: "lamp",
     desc: "Three colour modes and touch brightness control. Good for study and work.",
     badges: ["3 colour modes", "Touch control"]
   },
@@ -72,6 +76,7 @@ window.PRODUCTS = [
     price: 890,
     oldPrice: 1500,
     image: "",
+    art: "blender",
     desc: "Rechargeable blender for juice and shakes on the go. One-touch operation.",
     badges: ["Rechargeable", "One-touch"]
   },
@@ -82,6 +87,7 @@ window.PRODUCTS = [
     price: 950,
     oldPrice: 1600,
     image: "",
+    art: "knives",
     desc: "Stainless steel knives with a wooden stand. Includes chef, bread and utility knives.",
     badges: ["6 pieces", "With stand"]
   },
@@ -92,6 +98,7 @@ window.PRODUCTS = [
     price: 1150,
     oldPrice: 2100,
     image: "",
+    art: "sneaker",
     desc: "Lightweight everyday sneakers with soft soles. Available in several sizes.",
     badges: ["Lightweight", "Everyday wear"]
   },
@@ -102,6 +109,7 @@ window.PRODUCTS = [
     price: 760,
     oldPrice: 1300,
     image: "",
+    art: "handbag",
     desc: "Stylish shoulder bag with zip closure and an inside pocket.",
     badges: ["Zip closure", "Inside pocket"]
   },
@@ -112,6 +120,7 @@ window.PRODUCTS = [
     price: 599,
     oldPrice: 900,
     image: "",
+    art: "tshirt",
     desc: "Soft 100% cotton round-neck t-shirts. Pack of three colours.",
     badges: ["100% cotton", "Pack of 3"]
   },
@@ -122,6 +131,7 @@ window.PRODUCTS = [
     price: 250,
     oldPrice: 450,
     image: "",
+    art: "carholder",
     desc: "Strong magnetic mount for the dashboard or air vent. Fits all phone sizes.",
     badges: ["Magnetic", "Fits all phones"]
   },
@@ -132,6 +142,7 @@ window.PRODUCTS = [
     price: 180,
     oldPrice: 320,
     image: "",
+    art: "phonestand",
     desc: "Foldable aluminium stand for phone and tablet. Adjustable angle.",
     badges: ["Foldable", "Adjustable"]
   },
@@ -142,6 +153,7 @@ window.PRODUCTS = [
     price: 720,
     oldPrice: 1250,
     image: "",
+    art: "trimmer",
     desc: "Cordless trimmer with stainless steel blades. Long battery life.",
     badges: ["Cordless", "Stainless blades"]
   }

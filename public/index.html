@@ -16,70 +16,80 @@
   <header class="site-header" id="header"></header>
 
   <main class="container">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="hero-text">
-        <h1>From China<br>to your <span>doorstep</span></h1>
-        <p>Quality Chinese products at the lowest price. No sign-up needed — order in under a minute.</p>
-        <a href="#shop" class="btn-cta">
-          Shop now
-          <span class="ic">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-          </span>
-        </a>
-        <div class="trust">
-          <span>Cash on delivery</span>
-          <span>bKash · Nagad · Card</span>
-          <span id="freeOver"></span>
+    <!-- Hero panel: headline + bag art on top, hot deals inside the lower part -->
+    <section class="hero-panel">
+      <div class="hero">
+        <div class="hero-text">
+          <span class="eyebrow"><i></i>Direct from China · Prices in ৳</span>
+          <h1>From China<br>to your <span>doorstep</span></h1>
+          <p>Quality Chinese products at the lowest price. No sign-up needed — order in under a minute.</p>
+          <a href="#shop" class="btn-cta">
+            Shop now
+            <span class="ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+            </span>
+          </a>
+          <div class="trust">
+            <span>Cash on delivery</span>
+            <span>bKash · Nagad · Card</span>
+            <span id="freeOver"></span>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-glow"></div>
+          <div class="hero-bag">
+            <svg class="bag-handle" viewBox="0 0 200 60"><path d="M58 58 C58 6 142 6 142 58" fill="none" stroke="#8cc63f" stroke-width="9" stroke-linecap="round"/></svg>
+            <div class="peek peek-1" data-art="blender"></div>
+            <div class="peek peek-2" data-art="watch"></div>
+            <div class="peek peek-3" data-art="sneaker"></div>
+            <svg class="bag-front" viewBox="0 0 200 170">
+              <defs>
+                <linearGradient id="bagBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a4138"/><stop offset="1" stop-color="#03302a"/></linearGradient>
+                <linearGradient id="bagAwn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a4d65e"/><stop offset="1" stop-color="#8cc63f"/></linearGradient>
+              </defs>
+              <path d="M16 46 h168 l-7 104 a16 16 0 0 1 -16 15 H39 a16 16 0 0 1 -16 -15 z" fill="url(#bagBody)"/>
+              <path d="M10 50 v-10 q0-12 12-12 h156 q12 0 12 12 v10 a15 15 0 0 1 -30 0 a15 15 0 0 1 -30 0 a15 15 0 0 1 -30 0 a15 15 0 0 1 -30 0 a15 15 0 0 1 -30 0 a15 15 0 0 1 -30 0 z" fill="url(#bagAwn)"/>
+              <path d="M22 34 h150" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+              <text x="100" y="122" text-anchor="middle" fill="#fff" font-size="25" font-weight="700" letter-spacing="-.5">ChinaMaal</text>
+              <rect x="70" y="134" width="60" height="5" rx="2.5" fill="#8cc63f"/>
+            </svg>
+          </div>
+          <div class="float-card float-offer">
+            <span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></span>
+            <span><b id="maxOff"></b>On today's deals</span>
+          </div>
+          <div class="float-card float-cod">
+            <span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></span>
+            <span><b>Cash on delivery</b>Pay when it arrives</span>
+          </div>
         </div>
       </div>
 
-      <div class="hero-art" aria-hidden="true">
-        <div class="hero-blob">
-          <svg viewBox="0 0 40 46">
-            <path d="M13 16V11a7 7 0 0 1 14 0v5" fill="none" stroke="#8cc63f" stroke-width="3.2" stroke-linecap="round"/>
-            <path d="M2 25v-4q0-6 6-6h24q6 0 6 6v4a6 6 0 0 1-12 0a6 6 0 0 1-12 0a6 6 0 0 1-12 0z" fill="#8cc63f"/>
-            <path d="M2 34h36v4q0 6-6 6H8q-6 0-6-6z" fill="#8cc63f"/>
-          </svg>
+      <!-- Hot deals -->
+      <div class="deals">
+        <div class="deals-head">
+          <h2>Hot deals</h2>
+          <small>Biggest discounts</small>
         </div>
-        <div class="bubble bubble-1">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><path d="M4 15h3v6H5.5A1.5 1.5 0 0 1 4 19.5z"/><path d="M20 15h-3v6h1.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg>
-        </div>
-        <div class="bubble bubble-2">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 3 3 6.5l2.2 4 2.8-1.3V21h8V9.2l2.8 1.3 2.2-4L15.5 3a3.5 3.5 0 0 1-7 0z"/></svg>
-        </div>
-        <div class="float-card float-offer">
-          <span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></span>
-          <span><b id="maxOff"></b>On today's deals</span>
-        </div>
-        <div class="float-card float-cod">
-          <span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></span>
-          <span><b>Cash on delivery</b>Pay when it arrives</span>
+        <div class="carousel">
+          <button class="arrow arrow-prev" id="prevBtn" aria-label="Previous deals">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          </button>
+          <div class="track" id="dealsTrack"></div>
+          <button class="arrow arrow-next" id="nextBtn" aria-label="Next deals">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- Hot deals carousel -->
-    <div class="section-head">
-      <h2>Hot deals</h2>
-      <small>Biggest discounts</small>
-    </div>
-    <div class="carousel">
-      <button class="arrow arrow-prev" id="prevBtn" aria-label="Previous deals">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-      </button>
-      <div class="track" id="dealsTrack"></div>
-      <button class="arrow arrow-next" id="nextBtn" aria-label="Next deals">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </button>
-    </div>
-
     <!-- All products -->
-    <div class="section-head" id="shop">
+    <div class="section-head reveal" id="shop">
       <h2 id="listTitle">All products</h2>
       <small id="listCount"></small>
     </div>
-    <nav class="chips" id="chips" aria-label="Categories"></nav>
+    <nav class="chips reveal" id="chips" aria-label="Categories"></nav>
     <section class="grid" id="grid"></section>
   </main>
 
@@ -97,6 +107,7 @@
   </div>
 
   <script src="js/products.js"></script>
+  <script src="js/art.js"></script>
   <script src="js/app.js"></script>
   <script>
     // Footer links open a category with ?cat=...
@@ -177,6 +188,11 @@
         renderGrid();
         if (q) document.getElementById("shop").scrollIntoView({ behavior: "smooth", block: "start" });
       }
+    });
+    // Products peeking out of the hero bag
+    document.querySelectorAll("[data-art]").forEach(function (el, i) {
+      var draw = window.PRODUCT_ART && PRODUCT_ART[el.getAttribute("data-art")];
+      if (draw) el.innerHTML = draw("h" + i);
     });
     renderDeals();
     renderChips();
